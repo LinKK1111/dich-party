@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Content-Disposition','attachment; filename="index.html"')
  return res.end(html.toString().replace('const defaultServer = "";','const defaultServer = '+JSON.stringify(new URL(address).origin)+';'))
  }
- if(route==='/health')return res.end('dich-6')
+ if(route==='/health')return res.end('dich-8')
  if(!['/','/index.html'].includes(route)){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)
 })
@@ -183,7 +183,7 @@ function start() {
   roles = {};
   s.players.forEach((x) => {
     secret[x.id] = {};
-    x.score = 0;
+    x.score = 0;x.streak=0;x.ms=null;x.ready=false;
     x.cards = [];
   });
   s.r = 0;
@@ -325,6 +325,14 @@ function action(i) {
   }
   return s.options?.length ? s.options : null;
 }
+const fastGame=()=>[1,6,8].includes(s.g)&&!shared
+function pauseShow(){
+ if(!fastGame()||s.mode!=='result')return
+ clearTimeout(timeout)
+ if(s.until){s.rest=Math.max(1000,s.until-Date.now());s.until=0}
+ else{s.until=Date.now()+s.rest;timeout=setTimeout(round,s.rest)}
+ broadcast()
+}
 function phase(mode, q, options = [], seconds = 0, cue = "result") {
   clearTimeout(timeout);
   answers = new Map();
@@ -339,6 +347,14 @@ function phase(mode, q, options = [], seconds = 0, cue = "result") {
     count: 0,
     cue,
   });
+  if(fastGame()&&mode==='result'){
+   s.rest=6000;s.until=started+s.rest
+   timeout=setTimeout(round,s.rest)
+  }
+  if(fastGame()&&(mode==='quiz'||mode==='number')){
+   s.review=null
+   for(const p of s.players){p.delta=0;p.ready=false;secret[p.id]={}}
+  }
   s.total = ids().filter((i) => action(i)).length;
   if (limit) timeout = setTimeout(resolve, limit);
   broadcast();
@@ -391,6 +407,7 @@ function submit(i, v) {
   )
     return;
   if (a === "lie" && v.toLowerCase() === correct.toLowerCase()) v = "Пропуск";
+  if(fastGame()){secret[i]={choice:v};player(i).ready=true}
   answers.set(i, { v, t: Date.now() - started });
   s.count++;
   if (shared) {
@@ -452,6 +469,7 @@ function resolve() {
     victim = alive().find((x) => x.name === tops[0]),
     detail = rows.map(([i, a]) => nameOf(i) + " — " + a.v).join(" • ");
   if (mode === "quiz" || mode === "number") {
+    const previous=s.players.map(p=>p.score)
     let best = Math.min(...values.map((v) => Math.abs(+v - +correct)));
     for (let [i, { v, t }] of rows)
       player(i).score +=
@@ -462,7 +480,11 @@ function resolve() {
           : Math.abs(+v - +correct) === best
             ? 2 + Number(+v === +correct)
             : 0;
-    return score("Ответ — " + correct, detail || "Время вышло");
+    if(fastGame()){
+     s.review={q:s.q,options:s.options,answer:correct}
+     s.players.forEach((p,j)=>{p.delta=p.score-previous[j];p.streak=p.delta?p.streak+1:0;p.ms=answers.get(p.id)?.t??null;secret[p.id].time=p.ms})
+    }
+    return score("Ответ — "  + correct, detail || "Время вышло");
   }
   if (mode === "lie") {
     owners = Object.create(null);
@@ -737,7 +759,7 @@ function pkSettle(){
  changed=Date.now()
  for(const [i,c] of clients){
  let active=s.mode!=='lobby'
- send(c,{lan:i===0&&c.local&&s.mode==='lobby'?interfaces():undefined,version:6,state:{...s,hostAway:!clients.has(0)},personal:active&&i?secret[i]:null,choices:active&&i?action(i):null,done:active&&answers.has(i),remaining:Math.max(0,(s.until||0)-Date.now()),code,me:i,key:keys.get(i)})
+ send(c,{lan:i===0&&c.local&&s.mode==='lobby'?interfaces():undefined,version:8,state:{...s,hostAway:!clients.has(0)},personal:active&&i?secret[i]:null,choices:active&&i?action(i):null,done:active&&answers.has(i),remaining:Math.max(0,(s.until||0)-Date.now()),code,me:i,key:keys.get(i)})
  }
  }
  function close(){
@@ -760,7 +782,7 @@ function pkSettle(){
  if(s.players.length>=12)return reject(c,'Все 12 мест заняты.')
  let name=typeof m.nick==='string'?m.nick.trim().slice(0,18):''
  if(!name||name==='Пропустить'||s.players.some(x=>x.name.toLowerCase()===name.toLowerCase()))return reject(c,'Выбери другой ник.')
- id=++seq;keys.set(id,randomUUID());s.players.push({id,name})
+ id=++seq;keys.set(id,randomUUID());s.players.push({id,name,look:Number.isInteger(m.look)&&m.look>=0&&m.look<6?m.look:(id-1)%6})
  }
  const old=clients.get(id);clients.set(id,c);if(old)reject(old,'Игра открыта в другой вкладке.')
  if(id)player(id).offline=false
@@ -775,6 +797,13 @@ function pkSettle(){
  c.play=m=>{
  if(dead||clients.get(id)!==c)return
  if(m.kind==='leave'){if(!id)return close();if(s.mode==='lobby'){drop(id);broadcast()}else c.close();return}
+ if(m.kind==='cheer'){
+  if(id&&m.turn===s.turn&&Number.isInteger(m.v)&&m.v>=0&&m.v<4&&Date.now()-(c.lastCheer||0)>1400&&![3,7].includes(s.g)){
+   c.lastCheer=Date.now()
+   for(const socket of clients.values())send(socket,{cheer:m.v,id})
+  }
+  return
+ }
  if(m.turn!==s.turn){broadcast();return}
  const l=s.mode==='lobby'
  if(id){
@@ -785,10 +814,11 @@ function pkSettle(){
  case 'start':
  if(l&&!s.players.some(a=>a.offline)&&s.players.some(a=>!a.bot))start()
  return
+ case 'pause':pauseShow();return
  case 'next':if(s.mode==='result')round();return
  case 'skip':if(s.g!==9&&!l&&!['result','end'].includes(s.mode))resolve();return
  case 'reset':
- clearTimeout(timeout);s={g:s.g,turn:s.turn+1,players:s.players.filter(x=>!x.offline).map(({id,name,bot})=>({id,name,bot})),mode:'lobby',hot:s.hot}
+ clearTimeout(timeout);s={g:s.g,turn:s.turn+1,players:s.players.filter(x=>!x.offline).map(({id,name,bot,look})=>({id,name,bot,look})),mode:'lobby',hot:s.hot}
  for(let k of keys.keys())if(k&&!player(k))keys.delete(k)
  break
  case 'game':if(l&&Number.isInteger(m.v)&&games[m.v])s.g=m.v;break
@@ -849,7 +879,7 @@ server.on('error',e=>{
 })
 server.on('listening',()=>{
  const here='http://localhost:'+server.address().port+'/'
- console.log('ДИЧЬ! 6  •  Этот компьютер  '+here)
+ console.log('ДИЧЬ! 8  •  Этот компьютер  '+here)
  for(const it of interfaces())console.log(it.name+'  '+it.url+'/')
  console.log('Оставь окно открытым до конца игры. Для остановки нажми Ctrl+C.')
  if(process.argv.includes('--open')){
