@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Content-Disposition','attachment; filename="index.html"')
  return res.end(html.toString().replace('const defaultServer = "";','const defaultServer = '+JSON.stringify(new URL(address).origin)+';'))
  }
- if(route==='/health')return res.end('dich-8.2')
+ if(route==='/health')return res.end('dich-8.6')
  if(!['/','/index.html'].includes(route)){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)
 })
@@ -74,10 +74,10 @@ function roomFactory(code,g){
   [
     "Счёт пошёл",
     2,
-    "Устный счёт под давлением.",
+    "Запоминай число и считай по шагам.",
     "#9ed2ff",
     2,
-    "Семь примеров по 15 секунд. За верный ответ от 500 до 1000 очков в зависимости от скорости.",
+    "Шесть заездов. Считай по порядку, затем введи число. За точный ответ — 1 000 очков. Если никто не угадал, ближайшим — по 600.",
   ],
   [
     "Мафия",
@@ -202,6 +202,16 @@ const stories=[
  ['Час машин','00:01 • Диспетчерская','В полночь каждый телефон произнёс «Спасибо за службу». Автоматические автобусы перекрыли мосты. Над кварталами появились машины с красными прожекторами. Они находят людей по сигналам устройств.',
  'До разрядки автономных патрулей остаётся три года. Главный компьютер пришлось обесточить. В тишине слышно, как снаружи что-то скребёт стальную дверь.',
  'Остался ручной привод генератора. Радио ловит зашифрованные команды. Дежурные устали и спорят, кому доверить последний ключ.',[4,0,6]]
+,
+
+["Три года без солнца","06:12 • Вулкан","На рассвете с крыш посыпалась серая крупа. Вулкан выбросил столько пепла, что к полудню погасли солнечные станции.","Поля засыпало. Первого урожая под открытым небом ждут через три года.","Под землёй есть грибная ферма, но пепел забивает воздухозаборник. Запасных фильтров всего четыре.",[],"Кто сможет наладить вентиляцию и вырастить еду без солнечного света?"],
+["Железный дождь","19:40 • Орбита","Первые обломки спутников пробили крышу стадиона. Через час с неба падали уже целые секции орбитального завода.","По расчётам диспетчеров, последние фрагменты сойдут с орбиты через три года.","Бункер уцелел. Ударом сорвало антенну и погнуло направляющие грузового лифта.",[],"Кому доверите связь с другими убежищами и ремонт единственного выхода?"],
+["Лес за одну ночь","08:15 • Станция","Когда машинист вышел из кабины, корни уже оплели колёса. К вечеру зелень поглотила город.","Растения быстро слабеют в темноте, но на поверхности будут расти ещё три года.","Толстые побеги добрались до сливов. В мастерской есть ручная пила, а в архиве — журнал первых наблюдений.",[],"Кто разберётся в цикле роста и не даст корням разрушить убежище?"],
+["Великий разлом","11:09 • Метро","Пол ушёл вниз вместе с целой улицей. Эскалатор оборвался в нескольких метрах от вашей группы.","Три года толчков могут обрушить всё, что ещё стоит наверху.","Главный тоннель завален. На стене есть старый план шахт. В правом крыле после каждого толчка появляется новая трещина.",[],"Кто укрепит свод и найдёт безопасный путь к поверхности?"],
+["Соляная буря","03:45 • Побережье","Море отступило за горизонт. Ветер поднял со дна соль и накрыл ею весь город. За ночь проржавели дверные петли.","До возвращения дождей пройдут три года. Вода в скважине стала солёной.","Старый опреснитель работает час в сутки. Нужные детали можно снять со списанного катера в соседнем отсеке.",[],"Кто восстановит опреснитель и защитит металл от коррозии?"],
+["Магнитный шторм","22:17 • Подстанция","Северное сияние вспыхнуло даже над экватором. Линии электропередачи загорелись одновременно по всему городу.","Обсерватория прогнозирует новые всплески в течение трёх лет.","У вас есть механический генератор, бумажные карты и радиоприёмник. Электроника в запертом складе могла уцелеть.",[],"Кто вернёт свет, откроет склад и поймает сигнал соседей?"],
+["Подземный прилив","15:52 • Шахта","Из люков хлынула горячая вода. Подземная река сменила русло и затопила нижние этажи города.","Вода будет подниматься ещё три года. Убежище стоит на последнем сухом уступе.","Каждую ночь в насосной скапливается пар. За тонкой стеной слышна другая группа, но прохода к ней нет.",[],"Кто организует откачку воды и договорится с соседями через стену?"],
+["Песчаный океан","13:03 • Аэропорт","Вместо самолёта на посадочную полосу обрушилась стена песка. За час дюна закрыла башню диспетчеров.","Пока ветра не стихнут, раскапывать выход бесполезно. Ждать придётся три года.","Внутри остались чертежи буровой установки и разобранный вездеход. Песок уже скрипит в шестернях шлюза.",[],"Кто сохранит механизм двери и соберёт транспорт для выхода?"]
 ]
 const hobbies=['Радиолюбитель','Ремонт аквариумов','Моделирование вытяжек','Курсы первой помощи','Сборка дронов','Гидропоника','Театр импровизации','Спелеология']
 const items=['Полевая рация','Ящик с хомутами','Фильтры и переходники','Укладка врача','Мультиметр и кабель','Семена быстрорастущих культур','Настольные игры','Домкрат и трос']
@@ -216,9 +226,29 @@ function tops(a=[...answers.values()]){
 function arm(ms){
  s.until=Date.now()+ms;timeout=setTimeout(step,ms)
  const turn=s.turn
+ if(s.g===6){
+ if(s.mode!=='number86')return
+ const bots=mix(alive().filter(p=>p.bot&&!answers.has(p.id)))
+ function reply(){
+ if(!s||s.turn!==turn||s.paused||!s.vault||!bots.length)return
+ const p=bots.pop(),offset=pick([0,0,0,-1,1,-2,2,3,-4])
+ answer(p.id,Math.max(0,Math.min(30,prior86+offset)))
+ if(s.turn===turn&&bots.length)botJob=setTimeout(reply,300+Math.random()*350)
+ }
+ if(bots.length)botJob=setTimeout(reply,Math.min(ms*.4,1750))
+ return
+ }
+ if(s.g===1&&s.mode==="motion")return pulse85(turn)
  botJob=setTimeout(()=>{if(s?.turn!==turn||s.paused||!s.vault)return
- for(let p of alive())if(p.bot&&turn===s.turn&&opts[p.id]?.length)answer(p.id,pick(opts[p.id])[0])
- },Math.min(1600,ms*.55))
+ if(s.g===1&&s.cards84&&s.mode==='quiz'){
+ const play=()=>{
+ if(!s||s.turn!==turn||s.paused||!s.vault)return
+ for(let p of alive())if(p.bot&&!p.ready&&turn===s.turn)answer(p.id,p.at84*10+(Math.random()<.58?keys84[p.at84]:Math.floor(Math.random()*s.variants.length)))
+ if(s.turn===turn&&alive().some(p=>p.bot&&!p.ready))botJob=setTimeout(play,970+Math.random()*490)
+ };play();return
+ }
+ for(let p of alive())if(p.bot&&turn===s.turn&&opts[p.id]?.length)answer(p.id,s.g===1&&s.mode==='quiz'&&!s.bonus&&s.kind==='memory'?(Math.random()<.5?correct83:'0'.repeat(s.len83)):pick(opts[p.id])[0])
+ },s.g===1&&s.mode==='quiz'?Math.min(ms*.95,(s.kind==='reflex'&&!s.bonus?s.asset+350:2400)+Math.random()*800):Math.min(1600,ms*.55))
 }
 function step(){
  if(!next||s.paused||!s.vault)return
@@ -226,8 +256,19 @@ function step(){
  let fn=next;next=null;fn()
 }
 function answer(i,v){
- if(!s.vault||s.paused||answers.has(i)||!opts[i]?.some(z=>z[0]===v)||(!shared&&Date.now()>s.until))return
- if(s.mode==='quiz'){player(i).ready=true;secret[i]={choice:v,ms:shared?s.sec*1000:Math.min(s.sec*1000,Math.max(0,s.sec*1000-s.until+Date.now()))}}
+ if(s.g===6)return accept86(i,v)
+ if(s.vault&&s.g===1&&s.mode==="motion")return move85(i,v)
+ if(s.vault&&s.g===1&&s.mode==='quiz'&&s.cards84){
+ if(!s.paused&&!answers.has(i)&&opts[i]?.length&&(shared||Date.now()<=s.until))move84(i,v)
+ return
+ }
+ if(s.g===1&&['theme','crowd'].includes(s.mode)&&opts[i]?.some(z=>z[0]===v)&&!answers.has(i)&&!s.paused){secret[i].choice=v;player(i).ready=true}
+ if(!s.vault||s.paused||answers.has(i)||!(s.g===1&&s.kind==='memory'&&!s.bonus&&s.mode==='quiz'?opts[i]?.length&&typeof v==='string'&&v.length===s.len83&&/^[0-3]+$/.test(v):opts[i]?.some(z=>z[0]===v))||(!shared&&Date.now()>s.until))return
+ if(s.g===1&&['quiz','wager'].includes(s.mode)){
+ let z=secret[i],ms=shared?10000:Math.max(0,s.sec*1000-s.until+Date.now())
+ if(z.trap==='Лёд'&&ms<2000)return
+ z.ms=ms;z.choice=v;z.early=s.kind==='reflex'&&!s.bonus&&ms<s.asset;player(i).ready=true
+ }else if(s.mode==='quiz'){player(i).ready=true;secret[i]={choice:v,ms:shared?s.sec*1000:Math.min(s.sec*1000,Math.max(0,s.sec*1000-s.until+Date.now()))}}
  if(s.g===7&&s.mode==='night'&&gang.includes(i))notes[i]=v
  answers.set(i,v);if(!['night','inspect'].includes(s.mode))s.count=answers.size
  if(ids().every(k=>!opts[k]?.length||answers.has(k)))step()
@@ -243,14 +284,14 @@ function phase(mode,title,text,sec,fn,choices={},focus=0){
  clearTimeout(timeout);clearTimeout(botJob)
  Object.assign(s,{mode,title,text,sec,focus,q:title,turn:s.turn+1,until:0,count:0,paused:false})
  next=fn;opts=choices;answers=new Map()
- if(fn&&!shared)arm(sec*1000)
+ if(fn&&(!shared||s.g===6&&mode!=='number86'))arm(sec*1000)
  broadcast()
 }
 function end(title,text){phase('end',title,text,0,null)}
 const labels=['Профессия','Здоровье','Возраст','Хобби','Багаж','Факт','Навык','Характер']
 let circle,first
 function bunker(){
- first=0;s.seats=Math.floor(all.length/2);s.story=stories[s.world]?s.world:Math.floor(Math.random()*8)
+ first=0;s.seats=Math.floor(all.length/2);s.story=stories[s.world]?s.world:Math.floor(Math.random()*stories.length)
  const st=stories[s.story],n=s.seats
  s.space=n+(n<5?' места':' мест')
  const lists=[
@@ -266,7 +307,7 @@ function bunker(){
  ].slice(0,Math.max(6,all.length-n)).map(a=>mix(a))
  all.forEach((id,j)=>{secret[id]={cards:lists.map(l=>({text:l[j]}))};player(id).open=[]})
  const after=['После выхода придётся найти чистую почву и наладить связь с другими убежищами.','После выхода ищите безопасный путь до базы спасателей и научитесь распознавать заражённых.','После выхода нужно разобрать завалы и заново засеять поля.','После выхода нужно найти уцелевших и восстановить работу клиники.','После оттепели придётся строить тёплое жильё и перезапускать котельную.','После выхода нужно разыскать настоящих людей и договориться с ними.','Когда вода уйдёт, придётся обследовать здания и построить переправу.','После выхода придётся восстановить город без автоматики.']
- s.brief=[st[2],st[3],st[4],after[s.story]]
+ s.brief=[st[2],st[3],st[4],after[s.story]||st[6]]
  s.page=0
  phase('cat',st[0],s.brief.join(' ')+' В убежище всего '+s.space+'.',54,()=>phase('rules','Как пройти отбор','Каждый круг открывайте по одной карте. Первой покажите профессию. После выступлений обсудите состав и проголосуйте за изгнание.',13,bRound))
 }
@@ -412,44 +453,433 @@ function personal(i){
 }
 function extra(i,v){
  if(s.paused||!ids().includes(i)||!s.vault)return
+ if(s.g===1)return trap83(i,v)
  if(s.g===3&&s.mode==='ask'){
  if(v==='call'&&s.circle>1&&!proposed){proposed=true;phase('refer','Голосовать сейчас?','Нужно больше половины голосов.',12,()=>[...answers.values()].filter(Boolean).length>all.length/2?spyVote():ask(),forAll(all,()=>[[1,'Да'],[0,'Нет']]));return}
  if(i===spy&&!risk&&s.places.includes(v)){risk=true;spyEnd(v===place);return}
  }
  if(s.g===7&&s.mode==='night'&&gang.includes(i)&&!answers.has(i)&&opts[i]?.some(([k])=>v===k)){notes[i]=v;broadcast()}
 }
+const flags83=[
+ ['Франция','v','16358b ffffff e63343'],['Италия','v','008b54 ffffff dc3247'],['Бельгия','v','16141c ffdf38 ef3445'],['Румыния','v','173a94 ffce21 d7263d'],['Германия','h','13131c e92537 ffd12c'],['Нидерланды','h','ae2432 ffffff 244689'],['Болгария','h','ffffff 00966e d62612'],['Венгрия','h','cd2a3e ffffff 436f4d'],['Эстония','h','2180c8 14141a ffffff'],['Австрия','h','eb2338 ffffff eb2338'],['Польша','h','ffffff dc143c'],['Индонезия','h','ee2234 ffffff'],['Украина','h','0057b7 ffd700'],['Ирландия','v','169b62 ffffff ff883e'],['Россия','h','ffffff 0039a6 d52b1e'],['Люксембург','h','ef3340 ffffff 00a3e0']]
+const sounds83=['Полицейская сирена','Стук в дверь','Кардиомонитор','Тиканье часов','Разгон мотора','Морской прибой','Телефонный гудок','Сердцебиение','Падающий мяч','Сверчок']
+// Карты для гонки. Первые две строки задают подписи направлений.
+const rounds84=[
+ ['Такой зверь существует?','Реальный','Выдумка','Голый землекоп|Рыба-капля|Японский краб-паук|Морской огурец|Звездонос|Плащеносный броненосец','Луговой хохотунчик|Шашлычный варан|Борщевой пингвин|Грустный валенок|Пузатый фырколёт|Офисный бобрец'],
+ ['Какая была эпоха?','До 2000','После 2000','Титаник в кино|Первая PlayStation|Первый спутник|Первая серия «Друзей»|Распад СССР|Первый «Тетрис»','Первый iPhone|Первый ролик YouTube|«Шрек» в кино|Первый iPad|Запуск Telegram|Выход GTA V'],
+ ['Кто здесь морской?','Рыба','Не рыба','Акула|Морской конёк|Рыба-молот|Мурена|Скат|Тунец','Косатка|Осьминог|Медуза|Морская звезда|Нарвал|Кашалот'],
+ ['Где такое едят?','Блюдо','Танец','Шакшука|Ризотто|Панна-котта|Чахохбили|Рамен|Форшмак','Танго|Пасодобль|Кизомба|Фокстрот|Бачата|Ча-ча-ча'],
+ ['Что тяжелее?','Больше 1 кг','Меньше 1 кг','1100 г|2 тонны|1500 г|0,02 тонны|2,5 кг|1,01 кг','950 г|0,8 кг|750 мг|99 г|0,99 кг|999 г'],
+ ['В какую корзину?','Столица','Не столица','Вена|Лиссабон|Канберра|Оттава|Анкара|Бразилиа','Сидней|Нью-Йорк|Стамбул|Милан|Барселона|Ванкувер'],
+ ['Сколько ног?','Шесть','Восемь','Комар|Кузнечик|Муха|Бабочка|Муравей|Стрекоза','Тарантул|Скорпион|Каракурт|Паук-крестовик|Паук-птицеед|Паук-волк'],
+ ['Что в наушниках?','Инструмент','Жанр музыки','Фагот|Укулеле|Кларнет|Валторна|Гобой|Терменвокс','Регги|Гранж|Диско|Джаз|Рокабилли|Техно'],
+ ['Куда за билетом?','Футбол','Хоккей','Угловой удар|Пенальти с 11 м|Вбрасывание из аута|Гол ударом головы|Штрафная площадь|Два тайма','Проброс шайбы|Ледовая арена|Бросок от синей линии|Вбрасывание шайбы|Три периода|Хоккейный буллит']
+]
+const pairs84=[
+ ['Кто это придумал?','Шерлок Холмс/Конан Дойл|Колобок/Народная сказка|Муму/Тургенев|Евгений Онегин/Пушкин|Печорин/Лермонтов|Том Сойер/Марк Твен'],
+ ['Чья это валюта?','Япония/Иена|Индия/Рупия|Турция/Лира|Китай/Юань|Мексика/Песо|Великобритания/Фунт'],
+ ['Доскажи пословицу','Тише едешь…/Дальше будешь|Делу время…/Потехе час|Слово не воробей…/Вылетит — не поймаешь|За двумя зайцами…/Ни одного не поймаешь|Век живи…/Век учись|Семь раз отмерь…/Один раз отрежь'],
+ ['Что этим измеряют?','Барометр/Давление|Спидометр/Скорость|Термометр/Температуру|Секундомер/Время|Гигрометр/Влажность|Амперметр/Силу тока'],
+ ['Где это находится?','Эйфелева башня/Париж|Биг-Бен/Лондон|Колизей/Рим|Собор Василия Блаженного/Москва|Статуя Свободы/Нью-Йорк|Бурдж-Халифа/Дубай'],
+ ['Кто как звучит?','Голубь/Воркует|Лошадь/Ржёт|Комар/Пищит|Змея/Шипит|Лягушка/Квакает|Ворона/Каркает'],
+ ['Собери слово','Кофе…/…варка|Холод…/…ильник|Пыле…/…сос|Верто…/…лёт|Паро…/…воз|Мясо…/…рубка'],
+ ['Какой вид спорта?','Эйс на Уимблдоне/Теннис|Иппон/Дзюдо|Кегли/Боулинг|Мат/Шахматы|Скрам/Регби|Хоум-ран/Бейсбол'],
+ ['Найди противоположность','Старт/Финиш|Громко/Тихо|Север/Юг|Рассвет/Закат|Смех/Плач|Плюс/Минус']
+]
+let sort84,pair84,keys84,pick84,seen84
+const games85={
+ tap:['Жми быстрее!','За 8 секунд нажми на молнию как можно больше раз.',8000],
+ hold:['Секунда в секунду','Зажми кнопку на указанное время. Считай про себя и отпусти!',12500],
+ hunt:['Поймай звезду','Коснись звезды. После попадания она перепрыгнет на новое место.',11000],
+ aim:['Точно в центр','Останови бегунок в центре золотой зоны. Три попытки, очки за каждую.',14000]
+}
+let dirty85=false
+function motor85(){
+ const k=s.kind,[title,desc,duration]=games85[k]
+ s.ms85=duration
+ s.target85=k==='hold'?pick([4000,5000,6000]):0
+ s.zone85=k==='aim'?[50,31+Math.floor(Math.random()*9),63+Math.floor(Math.random()*9)]:[]
+ s.seed85=Math.floor(Math.random()*10000)
+ dirty85=false
+ for(const p of s.players){
+ p.ready=false;p.prev=p.score;p.delta=0;p.value85=0
+ secret[p.id]={n:0,stamp:null,shots:[],rate:k==='hunt'?1.5+Math.random()*1.7:3.3+Math.random()*3.5,botTime:0}
+ }
+ phase('motion',title,k==='hold'?'Удерживай кнопку '+s.target85/1000+' с':desc,(duration+450)/1000,()=>{
+ let high=Math.max(1,...s.players.map(p=>p.value85))
+ for(const p of s.players){
+ const a=secret[p.id]
+ if(k==='hold')p.value85=a.time??-1
+ const value=p.value85
+ p.delta=k==='hold'?(value<0?0:Math.max(0,1000-Math.round(Math.abs(value-s.target85)*.85))):
+ k==='aim'?value:Math.round(1000*value/high)
+ p.score+=p.delta;p.ready=false;a.ok=p.delta>0
+ }
+ const winners=all.filter(i=>player(i).delta===Math.max(...s.players.map(a=>a.delta))&&player(i).delta>0)
+ phase('review',title,winners.length?winners.map(i=>name(i)).join(' • '):'Никто не набрал очков',6,arenaNext)
+ },forAll(all,()=>[[0,'Играть']]))
+}
+function clock85(){return Math.max(0,s.sec*1000-(s.until-Date.now()))}
+function finish85(i){
+ answers.set(i,1);player(i).ready=true;s.count=answers.size
+ if(answers.size===all.length)return step()
+ broadcast()
+}
+function move85(i,v){
+ if(s.paused||answers.has(i)||!opts[i]||!v||typeof v!=='object')return
+ const p=player(i),a=secret[i],k=s.kind,t=shared?Number(v.local):clock85()
+ if(!Number.isFinite(t)||t<0||t>s.ms85+450)return
+ if(shared&&v.end)return finish85(i)
+ if(k==='tap'||k==='hunt'){
+ const cap=k==='tap'?20:10
+ if(!Number.isInteger(v.n)||v.n<=a.n||v.n>Math.ceil(s.ms85/1000*cap))return
+ const n=Math.min(v.n,Math.ceil(t/1000*cap)+2)
+ p.value85=a.n=n;dirty85=true
+ return
+ }
+ if(k==='hold'){
+ if(v.press===true&&a.stamp===null){a.stamp=t;dirty85=true;return}
+ if(v.press!==false||a.stamp===null)return
+ a.time=Math.round(Math.max(0,t-a.stamp))
+ return finish85(i)
+ }
+ if(k==='aim'&&v.index===a.shots.length&&Number.isFinite(v.pos)&&v.pos>=0&&v.pos<=100){
+ if(a.lastShot!=null&&t-a.lastShot<200)return
+ a.lastShot=t
+ const err=Math.abs(v.pos-s.zone85[v.index])
+ const gain=Math.max(0,Math.round(330-err*15))
+ a.shots.push({value:gain,pos:v.pos})
+ p.value85+=gain;dirty85=true
+ if(a.shots.length===3)return finish85(i)
+ }
+}
+function pulse85(turn){
+ function cycle(){
+ if(!s||s.turn!==turn||s.paused||s.mode!=='motion')return
+ const t=clock85()
+ for(const p of alive()){
+ if(!p.bot||p.ready)continue
+ const i=p.id,a=secret[i]
+ if(s.kind==='tap'||s.kind==='hunt'){
+ const n=Math.floor(Math.max(0,Math.min(s.ms85,t)-350)*a.rate/1000)
+ if(n>a.n)move85(i,{n})
+ }else if(s.kind==='hold'){
+ if(t>600+i*45&&a.stamp===null)move85(i,{press:true})
+ else if(a.stamp!==null&&t-a.stamp>=s.target85+(a.rate-5)*525)move85(i,{press:false})
+ }else if(s.kind==='aim'&&t>1450+a.shots.length*2250+i*55){
+ const j=a.shots.length
+ move85(i,{index:j,pos:s.zone85[j]+Math.random()*32-16})
+ }
+ if(s.turn!==turn)return
+ }
+ if(dirty85){dirty85=false;broadcast()}
+ botJob=setTimeout(cycle,150)
+ }
+ botJob=setTimeout(cycle,150)
+}
+
+function task84(){
+ return ['tap','sound','hold','theme','hunt','memory',pick(['flag','count']),'reflex','aim','final']
+}
+function start84(){
+ company84=mix(questions84);seen84=new Set();sort84=mix(rounds84);pair84=mix(pairs84)
+ plan83=task84()
+}
+function vote84(){
+ let opts=mix(Object.keys(quizGroups).filter(k=>poolQuiz.some(row=>quizGroups[k].includes(row.join('/'))))).slice(0,3)
+ if(!opts.length)return ask83()
+ s.variants=opts
+ phase('theme','Во что сыграем?','Один голос с каждого телефона. При ничьей решает жребий.',8,()=>{
+ let winner=pick(tops())??pick([0,1,2]),cat=opts[winner]
+ let j=poolQuiz.findIndex(row=>quizGroups[cat].includes(row.join('/')))
+ if(j>=0){pick84=poolQuiz.splice(j,1)[0];s.stage83=cat}
+ ask83()
+ },forAll(all,()=>opts.map((t,i)=>[i,t])))
+}
+function race84(k){
+ let title
+ if(k==='rush'){
+ let [q,a,b,l,r]=sort84.pop();title=q
+ let cards=mix([l,r].flatMap((t,i)=>mix(t.split('|')).slice(0,4).map(v=>[v,i])))
+ s.cards84=cards.map(a=>a[0]);keys84=cards.map(a=>a[1]);s.variants=[a,b]
+ }else{
+ let [q,data]=pair84.pop();title=q
+ let batch=mix(data.split('|')).slice(0,5).map(a=>a.split('/'))
+ s.cards84=batch.map(a=>a[0]);s.variants=mix(batch.map(a=>a[1]));keys84=batch.map(a=>s.variants.indexOf(a[1]))
+ }
+ for(const p of s.players){
+ p.ready=false;p.prev=p.score;p.delta=0;p.hits84=0;p.at84=0
+ secret[p.id]={trap:attacks83[p.id]||'',stake:0,order:mix(s.variants.map((_,j)=>j)),trail:[]}
+ }
+ attacks83={}
+ phase('quiz',title,k==='rush'?'Свайпни в сторону ответа или нажми кнопку':'К каждому слову подбери пару',k==='rush'?23:21,()=>{
+ for(let p of s.players){
+ const z=secret[p.id],full=p.hits84===keys84.length
+ z.ok=full;p.streak=full?p.streak+1:0
+ p.delta=p.hits84*(k==='rush'?125:200)+(full&&!shared?Math.max(0,Math.round(500*(1-z.ms/(s.sec*1000)))):0)
+ p.score+=p.delta
+ if(!shared&&!p.power&&(full||s.r===1))p.power=pick(['Лёд','Дым','Хаос'])
+ }
+ s.key84=keys84.slice()
+ phase('review',title,'За точность и скорость',9,arenaNext)
+ },forAll(all,()=>s.variants.map((t,i)=>[i,t])))
+}
+function move84(i,v){
+ let p=player(i),a=secret[i],j=p.at84
+ if(!Number.isInteger(v)||v<0||Math.floor(v/10)!==j||v%10>=s.variants.length||j>=keys84.length)return
+ let elapsed=shared?10000:Math.max(0,s.sec*1000-s.until+Date.now())
+ if(a.trap==='Лёд'&&elapsed<2000)return
+ let correct=v%10===keys84[j]
+ a.trail.push(correct);p.at84++
+ if(correct)p.hits84++
+ if(p.at84===keys84.length){
+ a.ms=elapsed;p.ready=true;answers.set(i,1);s.count=answers.size
+ if(answers.size===all.length)return step()
+ }
+ if(shared&&p.at84<keys84.length)return render(view(i))
+ broadcast()
+}
+let company84
+function survey84(){
+ const q=company84.pop()
+ s.variants=all.map(i=>name(i))
+ for(let i of all)secret[i]={}
+ phase('crowd',q,'Угадай самый популярный ответ. Можно выбрать себя.',16,()=>{
+ let wins=tops()
+ s.crowd84=all.map(i=>[...answers.values()].filter(j=>i===j).length)
+ for(let p of s.players){
+ let z=secret[p.id];z.ok=wins.includes(answers.get(p.id));p.delta=z.ok?750:0;p.score+=p.delta
+ }
+ phase('review',q,wins.length?wins.map(i=>name(i)).join(' • '):'Все воздержались',9,arenaNext)
+ },forAll(all,()=>all.map(id=>[id,name(id)])))
+}
+const questions84=[
+ 'Кто продаст экскурсию по собственной кухне?',
+ 'Кто придёт на вечеринку в костюме самого себя?',
+ 'Кто подружится с призраком вместо того, чтобы убежать?',
+ 'Кто случайно станет мэром, пока остальные ищут парковку?',
+ 'Кто увезёт с курорта чемодан местных сладостей?',
+ 'Кто снимет целый фильм, пока вы выбираете, что посмотреть?',
+ 'Кто сможет неделю выдавать себя за иностранного шпиона?',
+ 'Кто на необитаемом острове первым откроет бар?',
+ 'Кто убедит инопланетян сыграть с нами ещё партию?',
+ 'Кто соберёт мебель без инструкции и назовёт её искусством?',
+ 'Кто первым попросит у джинна ещё три желания?',
+ 'Кто при виде динозавра полезет за телефоном?'
+]
+
+const stages83={...games85,
+ crowd:['Кто из нас?','Угадай самый популярный ответ'],
+ rush:['Раздай по сторонам','Восемь карточек на телефоне. Смахивай влево или вправо. Без ошибок получишь бонус за скорость.'],
+ pairs:['Где пара?','Сопоставь пять слов с ответами. За каждую верную пару — 200 очков.'],
+ theme:['Ваш выбор','Все голосуют за тему следующего вопроса. При ничьей решит жребий.'],
+ warm:['Разминка','Выбирайте один ответ. Чем быстрее, тем больше очков.'],
+ flag:['Острый глаз','Узнайте страну по флагу. Картинка постепенно проявится.'],
+ count:['Поймай взглядом','Считайте только указанные фигуры.'],
+ sound:['На слух','Слушайте общий экран. Лис может повторить звук.'],
+ memory:['Фотопамять','Запомните ряд слева направо. Затем повторите его на телефоне.'],
+ reflex:['Стальные нервы','Ждите зелёного сигнала. Фальстарт обнулит ответ.'],
+ bridge:['Стеклянный мост','Верно — шаг вперёд. Ошибка — шаг назад. За каждый шаг на финише получите 150 очков.'],
+ final:['Ва-банк','Сначала выберите долю своих очков. Верно — ставка добавится. Ошибка или пропуск — сгорит.']}
+let plan83,flagsDeck83,audioDeck83,correct83,stakes83,attacks83,started83,spent83
+function arenaStart(){
+ start84()
+ flagsDeck83=mix(flags83);audioDeck83=mix(sounds83);attacks83={};s.max=plan83.length
+ for(const p of s.players){p.steps=0;p.power=''}
+ arenaNext()
+}
+function arenaNext(){
+ if(s.r===s.max){
+ let top=Math.max(...s.players.map(p=>p.score))
+ return end('Чемпион арены',s.players.filter(p=>p.score===top).map(p=>p.name).join(' • ')+' · '+top)
+ }
+ const k=plan83[s.r++],first=!seen84.has(k)
+ seen84.add(k)
+ s.key84=null;s.cards84=null;s.ms85=0
+ for(let p of s.players){p.at84=0;p.hits84=0}
+ Object.assign(s,{kind:k,stage83:stages83[k][0],bonus:false,asset:null,right:null,variants:[],seq:null})
+ for(let p of s.players){p.ready=false;p.delta=0;secret[p.id]={}}
+ spent83=0
+ if(first&&!shared&&!['theme','crowd'].includes(k))return phase('intro',s.stage83,stages83[k][1],4,prepare83)
+ prepare83()
+}
+function prepare83(){
+ const k=s.kind
+ stakes83={};pick84=null
+ if(games85[k])return motor85()
+ if(k==='rush'||k==='pairs')return race84(k)
+ if(k==='crowd')return survey84()
+ if(k==='theme')return vote84()
+ if(k==='final'){
+ s.variants=['Без риска','10%','20%','30%'];spent83=8
+ return phase('wager','Ваша ставка','Выберите долю очков до вопроса',8,()=>{
+ for(let p of s.players)stakes83[p.id]=Math.floor(p.score*([0,.1,.2,.3][answers.get(p.id)]||0))
+ ask83()
+ },forAll(all,()=>s.variants.map((v,j)=>[j,v])))
+ }
+ if(k==='memory'){
+ correct83=Array.from({length:4+Math.floor(Math.random()*2)},()=>Math.floor(Math.random()*4)).join('')
+ s.len83=correct83.length;s.seq=correct83;spent83=6
+ if(!shared)return phase('memorize','Запомните ряд','Слева направо',6,()=>{s.seq=null;ask83()})
+ }
+ ask83()
+}
+function ask83(){
+ let k=s.bonus?'warm':s.kind,q,a,other,sec=s.bonus?11:20
+ s.asset=null;s.right=null
+ if(k==='flag'){
+ let [country,dir,colors]=flagsDeck83.pop()
+ s.asset=[dir,colors];a=country;q='Чей это флаг?';other=mix(flags83.map(f=>f[0]).filter(v=>v!==a)).slice(0,3)
+ }else if(k==='count'){
+ const t=pick([0,1,2]),data=Array.from({length:24},()=>Math.floor(Math.random()*3))
+ s.asset=data;q='Сколько '+['кругов','треугольников','квадратов'][t]+'?'
+ let n=data.filter(v=>v===t).length;a=String(n);other=[n+1,n+2,n>0?n-1:n+3].map(String)
+ }else if(k==='sound'){
+ a=audioDeck83.pop();s.asset=sounds83.indexOf(a);q='Что звучит?';other=mix(sounds83.filter(v=>v!==a)).slice(0,3)
+ }else if(k==='memory'){
+ q='Повторите ряд';sec=15
+ }else if(k==='reflex'){
+ q='Ждите зелёного';sec=10;s.asset=2100+Math.floor(Math.random()*4000)
+ }else [q,a,...other]=pick84||poolQuiz.pop()
+ s.variants=k==='memory'?['●','▲','■','★']:k==='reflex'?['ЖМИ!']:mix([a,...other])
+ if(k!=='memory')correct83=s.variants.indexOf(a)
+ for(const p of s.players){
+ p.ready=false;p.delta=0;p.prev=p.score
+ secret[p.id]={stake:stakes83[p.id]||0,trap:attacks83[p.id]||'',order:mix([0,1,2,3])}
+ }
+ attacks83={}
+ const choices=forAll(all,()=>s.variants.map((v,j)=>[j,v]))
+ phase('quiz',q,'Выберите ответ',sec,()=>{
+ let used=Math.max(0,Math.min(sec,sec-(s.until-Date.now())/1000))
+ spent83+=used
+ s.right=correct83
+ const lastBridge=k==='bridge'&&!plan83.slice(s.r).includes('bridge')
+ for(let p of s.players){
+ let z=secret[p.id],ok=answers.get(p.id)===correct83&&!z.early
+ let ms=Math.max(0,z.ms-(k==='reflex'?s.asset:0))
+ let speed=shared||!ok?0:Math.round(500*Math.max(0,1-ms/(k==='reflex'?1600:sec*1000)))
+ if(k==='bridge')p.steps=Math.max(0,p.steps+(ok?1:-1))
+ p.delta=(ok?500+speed+z.stake:-z.stake)+(lastBridge?p.steps*150:0)
+ p.streak=ok?p.streak+1:0;p.score+=p.delta;z.ok=ok
+ p.power=""
+ }
+ let bonus=false
+ let delay=5
+ const msg=k==='memory'?[...correct83].map(j=>s.variants[j]).join(' '):k==='reflex'?'По зелёному сигналу':a
+ phase('review',q,msg,delay,()=>{
+ if(bonus){s.bonus=true;s.seq=null;spent83+=delay;stakes83={};ask83()}
+ else arenaNext()
+ })
+ },choices)
+}
+function trap83(i,v){
+ const p=player(i)
+ if(s.mode!=='review'||!p?.power||v===i||!all.includes(v)||s.r===s.max)return
+ if(attacks83[v]){
+ secret[i].used='уже под атакой, выбери другого';broadcast();return
+ }
+ attacks83[v]=p.power;p.power='';secret[i].used=name(v);broadcast()
+}
+
+// Последовательность хранится только в движке. В эфир уходит один шаг.
+const routes86=[
+ ['×+','+×'],
+ ['+−+','−++','++−','+−−'],
+ ['+×−','−×+','×−+','×+−'],
+ ['×+−+','+−×+','−+×−','+×−+','−×++'],
+ ['+÷+−','−+÷+','+−÷+','−÷++','++÷−'],
+ ['+×−÷+','−×+÷−','×+−÷+','+÷+×−','−÷+×+','+×+÷−']
+]
+let route86,prior86,lap86
+function makeRoute86(r,previous){
+ for(let attempt=0;attempt<64;attempt++){
+ const ops=pick(routes86[r-1])
+ let n=2+Math.floor(Math.random()*(r<3?6:9)),list=[{card:String(n),value:n}]
+ for(let i=0;i<ops.length;i++){
+ const op=ops[i],options=[]
+ for(let a=1;a<=9;a++){
+ if((op==='×'||op==='÷')&&a!==2)continue
+ if(op+' '+a===list.at(-1).card)continue
+ if(op==='÷'&&n<4)continue
+ const next=op==='+'?n+a:op==='−'?n-a:op==='×'?n*a:n/a
+ if(!Number.isInteger(next)||next<0||next>30||next===n)continue
+ if(i<ops.length-1&&(next<2||next===list.at(-2)?.value))continue
+ if(ops[i+1]==='÷'&&(next%2||next<4))continue
+ if(ops[i+1]==='×'&&next>15)continue
+ if(i===ops.length-1&&(next===previous||next===list.at(-2)?.value))continue
+ options.push([a,next])
+ }
+ if(!options.length)break
+ const [a,value]=pick(options);n=value;list.push({card:op+' '+a,value})
+ }
+ if(list.length===ops.length+1)return list
+ }
+ const fallback=[[3,6,9],[7,10,6,8],[4,7,14,9],[4,8,11,7,12],[5,8,4,10,7],[4,7,14,12,6,11]][r-1]
+ return fallback.map((value,i)=>({value,card:i?value===fallback[i-1]*2?'× 2':value*2===fallback[i-1]?'÷ 2':(value>fallback[i-1]?'+ ':'− ')+Math.abs(value-fallback[i-1]):String(value)}))
+}
+function start86(){
+ prior86=null;s.max=6;s.r=1
+ for(const p of s.players){p.prev=0;p.tops86=0;p.exacts86=0}
+ phase('lesson86','Считай по порядку','Каждый новый знак меняет твой последний результат.',8,round86)
+}
+function round86(){
+ route86=makeRoute86(s.r,prior86)
+ prior86=route86.at(-1).value
+ lap86=0
+ delete s.solution86;delete s.result86;delete s.closest86
+ Object.assign(s,{size86:route86.length,step86:0})
+ for(const p of s.players){
+ p.prev=p.score;p.delta=0;p.ready=false;delete p.guess86;delete p.diff86
+ secret[p.id]={}
+ }
+ phase('ready86','Заезд '+s.r,'Приготовься считать',2,card86)
+}
+function card86(){
+ if(lap86===route86.length){
+ return phase('number86','Сколько получилось?','Введи число на телефоне',12,review86,forAll(all,()=>[[0,'Число']]))
+ }
+ const currentCard=route86[lap86++]
+ s.step86=lap86
+ const seconds=lap86===1?2.3:s.r<=2?2.8:s.r<=4?2.6:2.5
+ phase('flash86',currentCard.card,lap86===1?'Запомни число':lap86===route86.length?'Последнее действие':'Считай в уме',seconds,card86)
+}
+function accept86(i,v){
+ if(!s.vault||s.paused||s.mode!=='number86'||answers.has(i)||!opts[i]?.length||(!shared&&Date.now()>s.until))return
+ if(!(shared&&v===null)&&(!Number.isInteger(v)||v<0||v>99))return
+ secret[i]={guess:v}
+ answers.set(i,v);player(i).ready=true;s.count=answers.size
+ if(answers.size===all.length)return step()
+ broadcast()
+}
+function review86(){
+ const correct=route86.at(-1).value
+ s.result86=correct;s.solution86=route86.map(c=>({...c}))
+ for(let p of s.players){
+ p.guess86=answers.get(p.id)??null
+ p.diff86=p.guess86===null?null:Math.abs(p.guess86-correct)
+ }
+ const gaps=s.players.map(p=>p.diff86).filter(Number.isInteger)
+ s.closest86=gaps.length?Math.min(...gaps):null
+ for(let p of s.players){
+ const top=p.diff86!==null&&p.diff86===s.closest86
+ p.delta=top?(p.diff86===0?1000:600):0
+ p.score+=p.delta;p.tops86+=Number(top);p.exacts86+=Number(p.diff86===0)
+ }
+ phase('review','Ответ • '+correct,!gaps.length?'Никто не ответил':s.closest86===0?'Точно в цель!':'Ближе всех',8,()=>{
+ if(s.r<s.max){s.r++;return round86()}
+ const high=Math.max(...s.players.map(p=>p.score))
+ end('Фотофиниш',high?s.players.filter(p=>p.score===high).map(p=>p.name).join(' • '):'Все пропустили ответы')
+ })
+}
+
 function quizStart(){
+ if(s.g===6)return start86()
  const bank=new Map()
  for(let row of [...quiz,...Object.values(quizGroups).flat()]){
  let a=row.split('/')
  if(a.length===5&&new Set(a.slice(1)).size===4)bank.set(a[0].toLowerCase(),a)
  }
- poolQuiz=mix([...bank.values()]);s.max=s.g===6?7:8
- askQuiz()
-}
-function askQuiz(){
- s.r++;delete s.right;delete s.win
- let math=s.g===6,q,a,list
- if(math){
- let x=2+Math.floor(Math.random()*(6+s.r*2)),y=2+Math.floor(Math.random()*13),z=Math.floor(Math.random()*25)
- a=String(x*y+z);q=x+' × '+y+' + '+z+' = ?'
- list=mix([-10,-2,2,4,7,10]).slice(0,3).map(d=>String(Number(a)+d))
- }else [q,a,...list]=poolQuiz.pop()
- s.variants=mix([a,...list])
- for(let p of s.players){p.ready=false;p.prev=p.score;p.delta=0;secret[p.id]={}}
- phase('quiz',q,'Выберите ответ',math?15:20,()=>{
- s.right=s.variants.indexOf(a)
- for(let p of s.players){
- let ok=answers.get(p.id)===s.right
- p.delta=ok?500+Math.round(500*(1-(secret[p.id].ms||0)/(1000*s.sec))):0
- p.streak=ok?p.streak+1:0;p.score+=p.delta
- }
- phase('review',q,a,5,()=>{
- if(s.r<s.max)return askQuiz()
- const high=Math.max(...s.players.map(p=>p.score))
- end(math?'Фотофиниш':'Итоги шоу',s.players.filter(p=>p.score===high).map(p=>p.name).join(' • '))
- })
- },forAll(all,()=>s.variants.map((v,j)=>[j,v])))
+ poolQuiz=mix([...bank.values()]);return arenaStart()
 }
 
 return {start(){all=ids();s.vault=true;s.world=s.setting??-1;role={};if(s.g===7)mafia();else if(s.g===3)spyGame();else if(s.g===0)bunker();else quizStart()},step,pause,answer,personal,extra,choices:i=>opts[i]||[],stop(){clearTimeout(botJob);next=null;opts={}},stories,labels}
@@ -1106,7 +1536,7 @@ function pkSettle(){
  case 'pause':pauseShow();return
  case 'next':if(s.mode==='result')round();return
  case 'skip':if(s.g!==9&&!l&&!['result','end'].includes(s.mode))resolve();return
- case 'setting':if(l&&s.g===0&&Number.isInteger(m.v)&&m.v>=-1&&m.v<8)s.setting=m.v;break
+ case 'setting':if(l&&s.g===0&&Number.isInteger(m.v)&&m.v>=-1&&m.v<vault.stories.length)s.setting=m.v;break
  case 'reset':
  vault.stop();
  clearTimeout(timeout);s={g:s.g,turn:s.turn+1,players:s.players.filter(x=>!x.offline&&!x.removed).map(({id,name,bot,look})=>({id,name,bot,look})),mode:'lobby',hot:s.hot}
@@ -1178,7 +1608,7 @@ server.on('error',e=>{
 })
 server.on('listening',()=>{
  const here='http://localhost:'+server.address().port+'/'
- console.log('ДИЧЬ! 8.2  •  Этот компьютер  '+here)
+ console.log('ДИЧЬ! 8.6  •  Этот компьютер  '+here)
  for(const it of interfaces())console.log(it.name+'  '+it.url+'/')
  console.log('Оставь окно открытым до конца игры. Для остановки нажми Ctrl+C.')
  if(process.argv.includes('--open')){
